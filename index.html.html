@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Futuro da Energia Solar</title>
+<style>
+  :root {
+    --navy: #1A2E40;
+    --navy-2: #24394F;
+    --orange: #F2994A;
+    --cream: #FFF8F0;
+    --slate: #5A6B7A;
+    --green: #97BC62;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    color: var(--navy);
+    background: #fff;
+    line-height: 1.5;
+  }
+  section {
+    min-height: 100vh;
+    padding: 6vh 8vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* SLIDE 1 - Hero */
+  #hero {
+    background: var(--navy);
+    color: #fff;
+  }
+  #hero .circle {
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: var(--navy-2);
+  }
+  #hero .bolt {
+    font-size: 2.5rem;
+    color: var(--orange);
+    margin-bottom: 2rem;
+  }
+  #hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    max-width: 900px;
+    z-index: 1;
+  }
+  #hero p {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #CADCFC;
+    max-width: 700px;
+    z-index: 1;
+  }
+  #hero .footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 8vw;
+    color: #8AA0B5;
+    font-size: 0.9rem;
+  }
+
+  /* Section headers */
+  h2.section-title {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+  .subtitle {
+    color: var(--slate);
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+  }
+
+  /* SLIDE 2 - Panorama */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .stat-card {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .stat-card .num {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--orange);
+    margin-bottom: 0.8rem;
+  }
+  .stat-card .label {
+    font-size: 0.95rem;
+    color: var(--navy);
+  }
+  .chart-wrap {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.5rem 1.5rem 0.5rem;
+  }
+  .chart-wrap h3 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--navy);
+  }
+  #chart { width: 100%; height: 220px; }
+
+  /* SLIDE 3 - Tecnologias */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 3rem;
+  }
+  .tech-item {
+    display: flex;
+    gap: 1.2rem;
+  }
+  .tech-icon {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: var(--orange);
+  }
+  .tech-item h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .tech-item p {
+    color: var(--slate);
+    font-size: 0.98rem;
+  }
+
+  /* SLIDE 4 - Desafios/Oportunidades */
+  #compare {
+    background: var(--navy);
+    color: #fff;
+  }
+  #compare h2 { color: #fff; }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .compare-card {
+    border-radius: 14px;
+    padding: 2rem;
+  }
+  .compare-card.challenges { background: var(--navy-2); }
+  .compare-card.opportunities { background: #2E4A33; }
+  .compare-card h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+  }
+  .compare-card.challenges h3 { color: var(--orange); }
+  .compare-card.opportunities h3 { color: var(--green); }
+  .compare-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .compare-card li {
+    padding-left: 1.4rem;
+    position: relative;
+    color: #DCE6EF;
+    font-size: 1rem;
+  }
+  .compare-card li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-size: 1.2rem;
+  }
+
+  /* SLIDE 5 - Conclusão */
+  #conclusion {
+    background: var(--orange);
+    color: #fff;
+  }
+  #conclusion .circle {
+    position: absolute;
+    bottom: -200px;
+    left: -200px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  #conclusion .globe {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+  #conclusion h2 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    z-index: 1;
+  }
+  #conclusion p {
+    font-size: 1.15rem;
+    max-width: 720px;
+    color: #FFF8F0;
+    margin-bottom: 2.5rem;
+    z-index: 1;
+  }
+  #conclusion .thanks {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--navy);
+    z-index: 1;
+  }
+
+  /* Nav dots */
+  .dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(150,150,150,0.35);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    border: none;
+  }
+  .dot.active {
+    background: var(--orange);
+    transform: scale(1.3);
+  }
+
+  @media (max-width: 720px) {
+    .stats-grid, .tech-grid, .compare-grid {
+      grid-template-columns: 1fr;
+    }
+    .dots { display: none; }
+    section { padding: 8vh 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="dots" aria-hidden="true">
+  <button class="dot active" data-target="hero"></button>
+  <button class="dot" data-target="panorama"></button>
+  <button class="dot" data-target="tech"></button>
+  <button class="dot" data-target="compare"></button>
+  <button class="dot" data-target="conclusion"></button>
+</nav>
+
+<section id="hero">
+  <div class="circle"></div>
+  <div class="bolt">⚡</div>
+  <h1>O FUTURO DA ENERGIA SOLAR</h1>
+  <p>Como a tecnologia fotovoltaica está moldando a matriz energética global</p>
+  <div class="footer">Apresentação gerada por Claude • 2026</div>
+</section>
+
+<section id="panorama">
+  <h2 class="section-title">Panorama Global</h2>
+  <p class="subtitle">A energia solar é hoje a fonte de geração que mais cresce no mundo</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="num">1.6 TW</div>
+      <div class="label">Capacidade solar instalada globalmente em 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">~30%</div>
+      <div class="label">Queda no custo dos painéis na última década</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">+25%</div>
+      <div class="label">Crescimento anual médio da capacidade instalada</div>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <h3>Crescimento da Capacidade Solar Instalada (GW)</h3>
+    <svg id="chart" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid meet">
+      <!-- grid lines -->
+      <g stroke="#E2E8F0" stroke-width="1">
+        <line x1="50" y1="20" x2="780" y2="20"/>
+        <line x1="50" y1="60" x2="780" y2="60"/>
+        <line x1="50" y1="100" x2="780" y2="100"/>
+        <line x1="50" y1="140" x2="780" y2="140"/>
+        <line x1="50" y1="180" x2="780" y2="180"/>
+      </g>
+      <g fill="#64748B" font-size="12" font-family="Calibri, sans-serif" text-anchor="end">
+        <text x="40" y="24">2500</text>
+        <text x="40" y="64">2000</text>
+        <text x="40" y="104">1500</text>
+        <text x="40" y="144">1000</text>
+        <text x="40" y="184">500</text>
+      </g>
+      <!-- line: values 480,715,1050,1600,2200 over 0-2500 scale, y=180 (0) to y=20 (2500) -->
+      <polyline points="80,167 250,154 420,136 590,103 760,71"
+                fill="none" stroke="#F2994A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#F2994A">
+        <circle cx="80" cy="167" r="6"/>
+        <circle cx="250" cy="154" r="6"/>
+        <circle cx="420" cy="136" r="6"/>
+        <circle cx="590" cy="103" r="6"/>
+        <circle cx="760" cy="71" r="6"/>
+      </g>
+      <g fill="#64748B" font-size="13" font-family="Calibri, sans-serif" text-anchor="middle">
+        <text x="80" y="205">2018</text>
+        <text x="250" y="205">2020</text>
+        <text x="420" y="205">2022</text>
+        <text x="590" y="205">2024</text>
+        <text x="760" y="205">2026*</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="tech">
+  <h2 class="section-title">Tecnologias Emergentes</h2>
+  <p class="subtitle">Inovações que estão reduzindo custos e aumentando a eficiência</p>
+
+  <div class="tech-grid">
+    <div class="tech-item">
+      <div class="tech-icon">☀️</div>
+      <div>
+        <h3>Células de Perovskita</h3>
+        <p>Maior eficiência de conversão a custo de produção significativamente menor que o silício tradicional.</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🔋</div>
+      <div>
+        <h3>Armazenamento Integrado</h3>
+        <p>Baterias de íon-lítio e novas químicas tornam a energia solar confiável também durante a noite.</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">📊</div>
+      <div>
+        <h3>Painéis Bifaciais</h3>
+        <p>Capturam luz em ambos os lados, aumentando a geração em até 15% no mesmo espaço físico.</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🌱</div>
+      <div>
+        <h3>Agrivoltaica</h3>
+        <p>Combina geração de energia com cultivo agrícola na mesma área de terra, otimizando o uso do solo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <h2 class="section-title">Desafios e Oportunidades</h2>
+  <div class="compare-grid">
+    <div class="compare-card challenges">
+      <h3>DESAFIOS</h3>
+      <ul>
+        <li>Intermitência: depende de luz solar e condições climáticas</li>
+        <li>Necessidade de grandes áreas para instalação em escala</li>
+        <li>Descarte e reciclagem de painéis no fim da vida útil</li>
+        <li>Investimento inicial elevado, apesar da queda de custos</li>
+      </ul>
+    </div>
+    <div class="compare-card opportunities">
+      <h3>OPORTUNIDADES</h3>
+      <ul>
+        <li>Redução contínua de custos amplia acesso global</li>
+        <li>Geração de empregos em instalação e manutenção</li>
+        <li>Integração com redes inteligentes e veículos elétricos</li>
+        <li>Independência energética para regiões remotas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="conclusion">
+  <div class="circle"></div>
+  <div class="globe">🌎</div>
+  <h2>Um Caminho Inevitável</h2>
+  <p>A energia solar deixou de ser alternativa e se tornou pilar central da transição energética. Com custos em queda e tecnologia em rápida evolução, a próxima década deve consolidá-la como a principal fonte de eletricidade do planeta.</p>
+  <div class="thanks">Obrigado!</div>
+</section>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.dot');
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      document.getElementById(dot.dataset.target).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        dots.forEach(d => d.classList.remove('active'));
+        const idx = [...sections].indexOf(entry.target);
+        dots[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
